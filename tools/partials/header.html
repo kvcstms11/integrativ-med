@@ -1,0 +1,55 @@
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <!-- TODO: final logo from graphic designer – replace the two <span> elements with e.g. <img src="/logo.svg" alt="Dr. Mina Roschanzamir – Praxis für integrative Medizin" height="48"> (only here) -->
+    <a class="logo" href="/" aria-label="Dr. Mina Roschanzamir – Praxis für integrative Medizin, zur Startseite"><span class="logo-name">Dr. Mina Roschanzamir</span><span class="logo-sub">Praxis für integrative Medizin</span></a>
+    <nav class="nav" aria-label="Hauptnavigation" data-nav>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="/ueber-mich">Über mich</a></li>
+        <li class="dd">
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-behandlungen">Behandlungen <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="dd-panel" id="dd-behandlungen">
+            <li><a href="/behandlungen">Alle Behandlungen im Überblick</a></li>
+            <li><a href="/neuraltherapie">Neuraltherapie</a></li>
+            <li><a href="/schmerztherapie">Ganzheitliche Schmerztherapie</a></li>
+            <li><a href="/narbenbehandlung">Störfeld- &amp; Narbenbehandlung</a></li>
+            <li><a href="/infusionen">Vitalstoffinfusionen</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="/kosten">Kosten</a></li>
+        <!-- RESERVED: <li><a class="nav-link" href="/faq">FAQ</a></li> -->
+        <li><a class="nav-link" href="/kontakt">Kontakt &amp; Anfahrt</a></li>
+        <!-- RESERVED: <li><a class="nav-link" href="/termin">Termin</a></li> -->
+        <li><a class="btn nav-call" href="tel:+436508888781"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Anrufen</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menü" aria-hidden="true" inert>
+  <div class="wrap">
+    <div class="mmenu-top">
+      <span class="logo-name" aria-hidden="true">Menü</span>
+      <button class="mclose" id="mclose" type="button" aria-label="Menü schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <ul class="mnav" data-nav>
+      <li><a href="/">Startseite</a></li>
+      <li><a href="/ueber-mich">Über mich</a></li>
+      <li>
+        <button class="macc-btn" type="button" aria-expanded="false" aria-controls="macc-behandlungen">Behandlungen <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="macc-list" id="macc-behandlungen" hidden>
+          <li><a href="/behandlungen">Alle Behandlungen im Überblick</a></li>
+          <li><a href="/neuraltherapie">Neuraltherapie</a></li>
+          <li><a href="/schmerztherapie">Ganzheitliche Schmerztherapie</a></li>
+          <li><a href="/narbenbehandlung">Störfeld- &amp; Narbenbehandlung</a></li>
+          <li><a href="/infusionen">Vitalstoffinfusionen</a></li>
+        </ul>
+      </li>
+      <li><a href="/kosten">Kosten</a></li>
+      <!-- RESERVED: <li><a href="/faq">FAQ</a></li> -->
+      <li><a href="/kontakt">Kontakt &amp; Anfahrt</a></li>
+      <!-- RESERVED: <li><a href="/termin">Termin</a></li> -->
+    </ul>
+    <a class="btn" href="tel:+436508888781"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Anrufen</a>
+  </div>
+</div>
