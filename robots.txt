@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+# TEST – noindex via meta
+
+Sitemap: https://integrativ-med.at/sitemap.xml
