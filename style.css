@@ -94,11 +94,11 @@ strong{font-weight:700}
 .nav-link .chev{width:14px;height:14px;transition:transform .2s}
 .nav-link[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .nav-call{margin-left:10px;min-height:48px;padding:10px 20px}
-.dd-panel{display:none;position:absolute;left:0;top:calc(100% + 8px);min-width:290px;margin:0;padding:10px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.dd-panel{display:none;position:absolute;left:0;top:calc(100% + 8px);min-width:330px;margin:0;padding:10px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 .dd-panel::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
 .dd.is-open .dd-panel{display:block}
 @media (hover:hover){.dd:hover .dd-panel{display:block}}
-.dd-panel a{display:flex;align-items:center;min-height:48px;padding:8px 14px;border-radius:var(--r-sm);color:var(--ink);text-decoration:none}
+.dd-panel a{display:flex;align-items:center;min-height:48px;white-space:nowrap;padding:8px 14px;border-radius:var(--r-sm);color:var(--ink);text-decoration:none}
 .dd-panel a:hover,.dd-panel a[aria-current="page"]{background:var(--green-pale);color:var(--green-deep)}
 .dd-panel a[aria-current="page"]{font-weight:700}
 .burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:52px;height:52px;border:0;border-radius:50%;background:var(--green-pale);cursor:pointer}
@@ -257,3 +257,7 @@ address{font-style:normal}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------- Small-screen refinements ---------- */
+.cc h2:focus{outline:none}
+@media (max-width:420px){.logo-name{font-size:1.08rem;white-space:nowrap}.logo-sub{font-size:.75rem}}
