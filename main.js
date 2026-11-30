@@ -9,11 +9,11 @@ const GA4_ID = ""; // TODO: GA4 ID from practice Google account (format G-XXXXXX
   "use strict";
 
   /* ---------- Active navigation state ---------- */
-  var path = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
-  if (path.length > 1) path = path.replace(/\/$/, "");
+  function norm(p) { return p.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/\/$/, ""); }
+  var path = norm(location.pathname);
   document.querySelectorAll("[data-nav] a[href]").forEach(function (a) {
     var href = a.getAttribute("href").split("#")[0];
-    if (href === path) a.setAttribute("aria-current", "page");
+    if (href.charAt(0) === "/" && norm(href) === path) a.setAttribute("aria-current", "page");
   });
   if (document.querySelector(".dd-panel a[aria-current='page']")) {
     var ddBtn = document.querySelector(".dd > .nav-link");

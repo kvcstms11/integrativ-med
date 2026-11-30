@@ -2,14 +2,17 @@
 
 Static website of the *Praxis für integrative Medizin* (Kumberg). Plain HTML/CSS/JS, served by GitHub Pages from `main` / root. No framework, no build step.
 
-**Status: TEST version** – served at `vorschau.integrativ-med.at`, every page `noindex, nofollow`.
+**Status: TEST version** – served at https://kvcstms11.github.io/integrativ-med/ (no custom domain yet), every page `noindex, nofollow`.
+
+Because the test URL lives under the sub-path `/integrativ-med/`, `tools/sync-layout.py` prefixes every internal link with `SITE_BASE`. Write new links root-relative (`/kosten`) and run the script.
 
 <!--
 GO-LIVE CHECKLIST (do all, in this order)
 1. Remove the noindex: delete `<meta name="robots" content="noindex, nofollow">` (and its TEST comment)
    in tools/partials/head.html, then run `python3 tools/sync-layout.py`. Check: grep -L noindex *.html (404.html may keep its own noindex).
 2. robots.txt: remove the line "# TEST – noindex via meta".
-3. Change CNAME from vorschau.integrativ-med.at to integrativ-med.at (DNS: apex A/AAAA records to GitHub Pages; enable "Enforce HTTPS").
+3. Domain: create a file CNAME with content integrativ-med.at (DNS: apex A/AAAA records to GitHub Pages; enable "Enforce HTTPS").
+   In tools/sync-layout.py set SITE_BASE = "/" and run `python3 tools/sync-layout.py` (removes the /integrativ-med/ prefix from all links).
 4. main.js: set GA4_ID = "G-XXXXXXXXXX" (practice Google account) and IS_TEST = false; bump ?v= in tools/partials/head.html and sync.
 5. Resolve every TODO (grep -rn "TODO" --include=*.html .) and every FREIGABE comment (client approval).
 6. Google Search Console: verify domain property (DNS TXT, keep the record), submit https://integrativ-med.at/sitemap.xml.
@@ -33,7 +36,7 @@ GO-LIVE CHECKLIST (do all, in this order)
 | `/datenschutz` | `datenschutz.html` |
 | – | `404.html` |
 
-- Clean URLs: GitHub Pages serves `kosten.html` at `/kosten`. All internal links are root-relative without `.html`. A snippet at the top of `<head>` removes `.html` from the address bar if an old link is used.
+- Clean URLs: GitHub Pages serves `kosten.html` at `/kosten`. All internal links are root-relative without `.html` (during the test phase prefixed with `/integrativ-med/`, see above). A snippet at the top of `<head>` removes `.html` from the address bar if an old link is used.
 - Shared files: `style.css`, `main.js` (cache-busting `?v=YYYYMMDD`; the preload href equals the stylesheet href), self-hosted fonts in `/fonts` (Lora 500, Nunito 400/700, latin subset, SIL OFL).
 - Page text is plain HTML inside `<main>` of each page. No visible text in CSS or JS.
 
