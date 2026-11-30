@@ -28,6 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PARTIALS = ROOT / "tools" / "partials"
 NAMES = ["head", "header", "footer"]
 ATTR = re.compile(r'(\s(?:href|src)=")(/[^"]*)(")')
+SRCSET = re.compile(r'(\ssrcset=")([^"]*)(")')
 
 
 def rebase(html: str) -> str:
@@ -40,7 +41,17 @@ def rebase(html: str) -> str:
                 url = "/" + url[len(b):]
                 break
         return m.group(1) + SITE_BASE + url[1:] + m.group(3)
-    return ATTR.sub(fix, html)
+    html = ATTR.sub(fix, html)
+
+    def fix_srcset(m):
+        items = []
+        for part in m.group(2).split(","):
+            bits = part.strip().split(None, 1)
+            fake = re.match(ATTR, ' src="' + bits[0] + '"')
+            url = fix(fake)[len(' src="'):-1] if fake else bits[0]
+            items.append(" ".join([url] + bits[1:]))
+        return m.group(1) + ", ".join(items) + m.group(3)
+    return SRCSET.sub(fix_srcset, html)
 
 
 def main() -> int:

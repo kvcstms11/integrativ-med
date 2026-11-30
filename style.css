@@ -261,3 +261,13 @@ address{font-style:normal}
 /* ---------- Small-screen refinements ---------- */
 .cc h2:focus{outline:none}
 @media (max-width:420px){.logo-name{font-size:1.08rem;white-space:nowrap}.logo-sub{font-size:.75rem}}
+
+/* ---------- Photos ---------- */
+.portrait-img{max-width:380px;margin:0 auto;border-radius:46% 54% 42% 58% / 52% 44% 56% 48%;overflow:hidden;background:var(--green-mist)}
+.portrait-img img,.photo img,.lead-img img{display:block;width:100%;height:auto}
+.photo{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--green-mist)}
+.lead-img{margin:0 0 28px}
+.lead-img img{aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;border-radius:var(--r-lg);background:var(--green-mist)}
+@media (min-width:700px){.lead-img{float:right;width:42%;margin:6px 0 24px 32px}.lead-img img{aspect-ratio:auto}}
+.prose::after{content:"";display:table;clear:both}
+.cta-band{clear:both}
