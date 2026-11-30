@@ -182,7 +182,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:va
 .page-head .deco{position:absolute;right:-30px;top:10px;width:200px;color:var(--green);opacity:.45;pointer-events:none}
 .crumb{font-size:1rem;margin-bottom:12px;color:var(--ink-soft)}
 .crumb a{display:inline-block;padding:10px 0;color:var(--ink-soft)}
-.prose{padding:clamp(24px,4vw,40px) 0 clamp(48px,7vw,80px)}
+.prose{padding-top:clamp(24px,4vw,40px);padding-bottom:clamp(48px,7vw,80px)}
 .prose h2{margin-top:1.6em}
 .prose h2:first-child{margin-top:0}
 .prose ul li{margin-bottom:.35em}
